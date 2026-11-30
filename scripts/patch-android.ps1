@@ -58,6 +58,12 @@ if (keystorePropertiesFile.exists()) {
   if ($g -notmatch 'libQnn') {
     $g = ([regex]'(?m)^android\s*\{').Replace($g, "android {`n    packaging {`n        jniLibs {`n            excludes += setOf(""**/libQnn*.so"", ""**/libLiteRtDispatch_Qualcomm.so"")`n        }`n    }", 1)
   }
+  # Skip Android's lint check on release builds. It only warns about likely
+  # code mistakes and doesn't change the app, and it crashes on the camera
+  # package's code (a bug in lint itself), which stopped the whole build.
+  if ($g -notmatch 'checkReleaseBuilds') {
+    $g = ([regex]'(?m)^android\s*\{').Replace($g, "android {`n    lint {`n        checkReleaseBuilds = false`n    }", 1)
+  }
   if ($g -cne $orig) { Save $kts $g; $changed += 'build.gradle.kts' }
 } elseif (Test-Path $groovy) {
   $g = [System.IO.File]::ReadAllText($groovy)
