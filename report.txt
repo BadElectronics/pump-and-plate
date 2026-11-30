@@ -1,0 +1,20 @@
+outer-1-home-display1.png: 1398x2034 mode=RGBA spread=61.1 <- fits
+outer-1-home-display3.png: 2007x2853 mode=RGBA spread=0.0
+== outer-1-home: kept outer-1-home-display1.png
+
+outer-2-log-display1.png: 1398x2034 mode=RGBA spread=60.9 <- fits
+outer-2-log-display3.png: 2007x2853 mode=RGBA spread=0.0
+== outer-2-log: kept outer-2-log-display1.png
+
+outer-3-progress-display1.png: 1398x2034 mode=RGBA spread=60.9 <- fits
+outer-3-progress-display3.png: 2007x2853 mode=RGBA spread=0.0
+== outer-3-progress: kept outer-3-progress-display1.png
+
+outer-4-groceries-display1.png: 1398x2034 mode=RGBA spread=60.9 <- fits
+outer-4-groceries-display3.png: 2007x2853 mode=RGBA spread=0.0
+== outer-4-groceries: kept outer-4-groceries-display1.png
+
+outer-5-workout-display1.png: 1398x2034 mode=RGBA spread=60.9 <- fits
+outer-5-workout-display3.png: 2007x2853 mode=RGBA spread=0.0
+== outer-5-workout: kept outer-5-workout-display1.png
+

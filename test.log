@@ -1,0 +1,105 @@
+
+Swift Package Manager is currently disabled. Enabling Swift Package Manager will be required in a future version of Flutter. To re-enable it, run "flutter config --enable-swift-package-manager"
+The following plugins do not support Swift Package Manager for ios:
+  - pump_native
+This will become an error in a future version of Flutter. Please contact the plugin maintainers to request Swift Package Manager adoption.
+Running pod install...                                             19.9s
+Running Xcode build...                                          
+Xcode build done.                                           591.3s
+::group::❌ iPhone Duo store screenshots (failed)
+SNAP outer-1-home
+
+Warning: A call to tap() with finder "Found 1 widget with text "Log" descending from widget with type "PieMenu" (ignoring all but first): [
+  Text("Log", inherit: true, color: Color(alpha: 1.0000, red: 0.1216, green: 0.1098, blue: 0.0902, colorSpace: ColorSpace.sRGB), size: 13.0, weight: 600, maxLines: 1, dependencies: [DefaultSelectionStyle, DefaultTextStyle, MediaQuery]),
+]" derived an Offset (Offset(191.0, 182.0)) that would not hit test on the specified widget.
+Maybe the widget is actually off-screen, or another widget is obscuring it, or the widget cannot receive pointer events.
+The finder corresponds to this RenderBox: RenderParagraph#d32ee relayoutBoundary=up1
+The hit test result at that offset is: HitTestResult(RenderPointerListener#49946@Offset(127.0, 62.0), RenderSemanticsGestureHandler#1ba7e@Offset(127.0, 62.0), RenderCustomPaint#841dd@Offset(127.0, 62.0), RenderStack#adc5d@Offset(127.0, 62.0), RenderOpacity#dd732@Offset(127.0, 62.0), RenderConstrainedBox#d97fc@Offset(127.0, 62.0), RenderPositionedBox#62c9f@Offset(175.0, 62.0), _RenderLayoutBuilder#f6693@Offset(175.0, 62.0), RenderFlex#89bf1@Offset(175.0, 162.0), RenderPadding#71de9@Offset(191.0, 182.0), RenderPadding#e61d2@Offset(191.0, 182.0), RenderIgnorePointer#944e9@Offset(191.0, 182.0), RenderOffstage#00eed@Offset(191.0, 182.0), RenderStack#fafac@Offset(191.0, 182.0), RenderCustomMultiChildLayoutBox#a94d2@Offset(191.0, 182.0), _RenderInkFeatures#9e10f@Offset(191.0, 182.0), RenderPhysicalModel#6fcd0@Offset(191.0, 182.0), RenderAnnotatedRegion<SystemUiOverlayStyle>#9c11a@Offset(191.0, 182.0), RenderSemanticsAnnotations#1b7f9@Offset(191.0, 182.0), RenderRepaintBoundary#9d16a@Offset(191.0, 182.0), RenderIgnorePointer#f2fe3@Offset(191.0, 182.0), RenderStack#0c320@Offset(191.0, 182.0), RenderDecoratedBox#152e4@Offset(191.0, 182.0), RenderRepaintBoundary#e4c73@Offset(191.0, 182.0), RenderSemanticsAnnotations#097c3@Offset(191.0, 182.0), RenderOffstage#bc2cc@Offset(191.0, 182.0), RenderSemanticsAnnotations#ea2f2@Offset(191.0, 182.0), _RenderTheater#2e213@Offset(191.0, 182.0), RenderAbsorbPointer#2bd03@Offset(191.0, 182.0), RenderPointerListener#5d664@Offset(191.0, 182.0), RenderSemanticsAnnotations#72319@Offset(191.0, 182.0), RenderPointerListener#34ece@Offset(191.0, 182.0), RenderSemanticsGestureHandler#10c02@Offset(191.0, 182.0), RenderSemanticsAnnotations#93f74@Offset(191.0, 182.0), RenderSemanticsAnnotations#3114e@Offset(191.0, 182.0), RenderSemanticsAnnotations#9bd27@Offset(191.0, 182.0), RenderTapRegionSurface#a49b6@Offset(191.0, 182.0), RenderSemanticsAnnotations#dea95@Offset(191.0, 182.0), RenderSemanticsAnnotations#1139d@Offset(191.0, 182.0), RenderSemanticsAnnotations#20456@Offset(191.0, 182.0), HitTestEntry<HitTestTarget>#c2338(_ReusableRenderView#2481a), HitTestEntry<HitTestTarget>#283ab(<IntegrationTestWidgetsFlutterBinding>))
+#0      WidgetController._getElementPoint (package:flutter_test/src/controller.dart:2164:25)
+#1      WidgetController.getCenter (package:flutter_test/src/controller.dart:1946:12)
+#2      WidgetController.tap (package:flutter_test/src/controller.dart:1079:7)
+#3      main.<anonymous closure>.tap (file:///Users/runner/work/pump-and-plate/pump-and-plate/app/integration_test/store_screenshots_test.dart:258:20)
+#4      main.<anonymous closure> (file:///Users/runner/work/pump-and-plate/pump-and-plate/app/integration_test/store_screenshots_test.dart:289:11)
+<asynchronous suspension>
+#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1968:5)
+<asynchronous suspension>
+#7      StackZoneSpecification._registerCallback.<anonymous closure> (package:stack_trace/src/stack_zone_specification.dart:114:42)
+<asynchronous suspension>
+To silence this warning, pass "warnIfMissed: false" to "tap()".
+To make this warning fatal, set WidgetController.hitTestWarningShouldBeFatal to true.
+
+SNAP outer-2-log
+
+Warning: A call to tap() with finder "Found 1 widget with text "Progress" descending from widget with type "PieMenu" (ignoring all but first): [
+  Text("Progress", inherit: true, color: Color(alpha: 1.0000, red: 0.1216, green: 0.1098, blue: 0.0902, colorSpace: ColorSpace.sRGB), size: 13.0, weight: 600, maxLines: 1, dependencies: [DefaultSelectionStyle, DefaultTextStyle, MediaQuery]),
+]" derived an Offset (Offset(266.1, 236.6)) that would not hit test on the specified widget.
+Maybe the widget is actually off-screen, or another widget is obscuring it, or the widget cannot receive pointer events.
+The finder corresponds to this RenderBox: RenderParagraph#e9ba0 relayoutBoundary=up1
+The hit test result at that offset is: HitTestResult(RenderPointerListener#c1a8b@Offset(202.1, 116.6), RenderSemanticsGestureHandler#2b9d2@Offset(202.1, 116.6), RenderCustomPaint#f69b2@Offset(202.1, 116.6), RenderStack#e46c9@Offset(202.1, 116.6), RenderOpacity#a2f71@Offset(202.1, 116.6), RenderConstrainedBox#4ef5b@Offset(202.1, 116.6), RenderPositionedBox#e0970@Offset(250.1, 116.6), _RenderLayoutBuilder#82e99@Offset(250.1, 116.6), RenderFlex#f4735@Offset(250.1, 216.6), RenderPadding#bf5e3@Offset(266.1, 236.6), RenderPadding#2c938@Offset(266.1, 236.6), RenderIgnorePointer#c0a7c@Offset(266.1, 236.6), RenderOffstage#e2c23@Offset(266.1, 236.6), RenderStack#8e14c@Offset(266.1, 236.6), RenderCustomMultiChildLayoutBox#07302@Offset(266.1, 236.6), _RenderInkFeatures#aef45@Offset(266.1, 236.6), RenderPhysicalModel#84c9c@Offset(266.1, 236.6), RenderAnnotatedRegion<SystemUiOverlayStyle>#fc744@Offset(266.1, 236.6), RenderSemanticsAnnotations#dc9ca@Offset(266.1, 236.6), RenderRepaintBoundary#f1605@Offset(266.1, 236.6), RenderIgnorePointer#b4604@Offset(266.1, 236.6), RenderStack#5371b@Offset(266.1, 236.6), RenderDecoratedBox#27caf@Offset(266.1, 236.6), RenderRepaintBoundary#deba1@Offset(266.1, 236.6), RenderSemanticsAnnotations#84207@Offset(266.1, 236.6), RenderOffstage#12374@Offset(266.1, 236.6), RenderSemanticsAnnotations#66de9@Offset(266.1, 236.6), _RenderTheater#e1195@Offset(266.1, 236.6), RenderAbsorbPointer#e7eeb@Offset(266.1, 236.6), RenderPointerListener#79c16@Offset(266.1, 236.6), RenderSemanticsAnnotations#2157b@Offset(266.1, 236.6), RenderPointerListener#cdc2b@Offset(266.1, 236.6), RenderSemanticsGestureHandler#aba56@Offset(266.1, 236.6), RenderSemanticsAnnotations#2956e@Offset(266.1, 236.6), RenderSemanticsAnnotations#daeeb@Offset(266.1, 236.6), RenderSemanticsAnnotations#068b9@Offset(266.1, 236.6), RenderTapRegionSurface#1ae7d@Offset(266.1, 236.6), RenderSemanticsAnnotations#3f815@Offset(266.1, 236.6), RenderSemanticsAnnotations#a53b7@Offset(266.1, 236.6), RenderSemanticsAnnotations#f2fc6@Offset(266.1, 236.6), HitTestEntry<HitTestTarget>#68f6f(_ReusableRenderView#2481a), HitTestEntry<HitTestTarget>#1e708(<IntegrationTestWidgetsFlutterBinding>))
+#0      WidgetController._getElementPoint (package:flutter_test/src/controller.dart:2164:25)
+#1      WidgetController.getCenter (package:flutter_test/src/controller.dart:1946:12)
+#2      WidgetController.tap (package:flutter_test/src/controller.dart:1079:7)
+#3      main.<anonymous closure>.tap (file:///Users/runner/work/pump-and-plate/pump-and-plate/app/integration_test/store_screenshots_test.dart:258:20)
+#4      main.<anonymous closure> (file:///Users/runner/work/pump-and-plate/pump-and-plate/app/integration_test/store_screenshots_test.dart:293:11)
+<asynchronous suspension>
+#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1968:5)
+<asynchronous suspension>
+#7      StackZoneSpecification._registerCallback.<anonymous closure> (package:stack_trace/src/stack_zone_specification.dart:114:42)
+<asynchronous suspension>
+To silence this warning, pass "warnIfMissed: false" to "tap()".
+To make this warning fatal, set WidgetController.hitTestWarningShouldBeFatal to true.
+
+SNAP outer-3-progress
+
+Warning: A call to tap() with finder "Found 1 widget with text "Food" descending from widget with type "PieMenu" (ignoring all but first): [
+  Text("Food", inherit: true, color: Color(alpha: 1.0000, red: 0.1216, green: 0.1098, blue: 0.0902, colorSpace: ColorSpace.sRGB), size: 13.0, weight: 600, maxLines: 1, dependencies: [DefaultSelectionStyle, DefaultTextStyle, MediaQuery]),
+]" derived an Offset (Offset(144.6, 324.9)) that would not hit test on the specified widget.
+Maybe the widget is actually off-screen, or another widget is obscuring it, or the widget cannot receive pointer events.
+The finder corresponds to this RenderBox: RenderParagraph#0ff09 relayoutBoundary=up1
+The hit test result at that offset is: HitTestResult(RenderPointerListener#89cdf@Offset(80.6, 204.9), RenderSemanticsGestureHandler#b89de@Offset(80.6, 204.9), RenderCustomPaint#c864c@Offset(80.6, 204.9), RenderStack#38d46@Offset(80.6, 204.9), RenderOpacity#ea22a@Offset(80.6, 204.9), RenderConstrainedBox#69dd0@Offset(80.6, 204.9), RenderPositionedBox#39bfe@Offset(128.6, 204.9), _RenderLayoutBuilder#37d29@Offset(128.6, 204.9), RenderFlex#8efc8@Offset(128.6, 304.9), RenderPadding#57887@Offset(144.6, 324.9), RenderPadding#2eb2e@Offset(144.6, 324.9), RenderIgnorePointer#35480@Offset(144.6, 324.9), RenderOffstage#5359a@Offset(144.6, 324.9), RenderStack#0ec3a@Offset(144.6, 324.9), RenderCustomMultiChildLayoutBox#f8e85@Offset(144.6, 324.9), _RenderInkFeatures#5a7a0@Offset(144.6, 324.9), RenderPhysicalModel#7e6ec@Offset(144.6, 324.9), RenderAnnotatedRegion<SystemUiOverlayStyle>#67ac7@Offset(144.6, 324.9), RenderSemanticsAnnotations#d9b9a@Offset(144.6, 324.9), RenderRepaintBoundary#4d08a@Offset(144.6, 324.9), RenderIgnorePointer#f1b00@Offset(144.6, 324.9), RenderStack#557ae@Offset(144.6, 324.9), RenderDecoratedBox#b5c8b@Offset(144.6, 324.9), RenderRepaintBoundary#939f4@Offset(144.6, 324.9), RenderSemanticsAnnotations#3e3db@Offset(144.6, 324.9), RenderOffstage#4e82a@Offset(144.6, 324.9), RenderSemanticsAnnotations#14e4e@Offset(144.6, 324.9), _RenderTheater#563ea@Offset(144.6, 324.9), RenderAbsorbPointer#878d4@Offset(144.6, 324.9), RenderPointerListener#37a73@Offset(144.6, 324.9), RenderSemanticsAnnotations#703a7@Offset(144.6, 324.9), RenderPointerListener#e18e0@Offset(144.6, 324.9), RenderSemanticsGestureHandler#232f1@Offset(144.6, 324.9), RenderSemanticsAnnotations#26a6f@Offset(144.6, 324.9), RenderSemanticsAnnotations#a076e@Offset(144.6, 324.9), RenderSemanticsAnnotations#d38f5@Offset(144.6, 324.9), RenderTapRegionSurface#30d77@Offset(144.6, 324.9), RenderSemanticsAnnotations#6c6e6@Offset(144.6, 324.9), RenderSemanticsAnnotations#007a0@Offset(144.6, 324.9), RenderSemanticsAnnotations#68634@Offset(144.6, 324.9), HitTestEntry<HitTestTarget>#08295(_ReusableRenderView#2481a), HitTestEntry<HitTestTarget>#b69a7(<IntegrationTestWidgetsFlutterBinding>))
+#0      WidgetController._getElementPoint (package:flutter_test/src/controller.dart:2164:25)
+#1      WidgetController.getCenter (package:flutter_test/src/controller.dart:1946:12)
+#2      WidgetController.tap (package:flutter_test/src/controller.dart:1079:7)
+#3      main.<anonymous closure>.tap (file:///Users/runner/work/pump-and-plate/pump-and-plate/app/integration_test/store_screenshots_test.dart:258:20)
+#4      main.<anonymous closure> (file:///Users/runner/work/pump-and-plate/pump-and-plate/app/integration_test/store_screenshots_test.dart:297:11)
+<asynchronous suspension>
+#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1968:5)
+<asynchronous suspension>
+#7      StackZoneSpecification._registerCallback.<anonymous closure> (package:stack_trace/src/stack_zone_specification.dart:114:42)
+<asynchronous suspension>
+To silence this warning, pass "warnIfMissed: false" to "tap()".
+To make this warning fatal, set WidgetController.hitTestWarningShouldBeFatal to true.
+
+SNAP outer-4-groceries
+SNAP outer-5-workout
+FOLD open
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following TestFailure was thrown running a test:
+The simulator never unfolded (screen is Size(466.0, 678.0))
+
+When the exception was thrown, this was the stack:
+#0      fail (package:matcher/src/expect/expect.dart:187:31)
+#1      main.<anonymous closure> (file:///Users/runner/work/pump-and-plate/pump-and-plate/app/integration_test/store_screenshots_test.dart:313:9)
+<asynchronous suspension>
+#2      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#3      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1968:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+The test description was:
+  iPhone Duo store screenshots
+════════════════════════════════════════════════════════════════════════════════════════════════════
+Test failed. See exception logs above.
+The test description was: iPhone Duo store screenshots
+
+::endgroup::
+
+::error::0 tests passed, 1 failed.
