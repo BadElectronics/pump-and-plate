@@ -1,0 +1,135 @@
+# App Store screenshots for iPhone Duo, from the real app on Apple's iPhone
+# Duo simulator, with made-up demo data (app/integration_test/).
+#
+# Runs when this file or the screenshot script changes. Never signs,
+# uploads or releases anything. The pictures go to the store-screenshots
+# branch: final/ has the ones to upload, raw/ has every capture.
+name: iPhone Duo screenshots
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/screenshots.yml
+      - app/integration_test/**
+      - scripts/duo-screenshots.py
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: screenshots
+  cancel-in-progress: true
+
+jobs:
+  duo:
+    name: iPhone Duo screenshots
+    runs-on: xcode-27
+    timeout-minutes: 60
+    defaults:
+      run:
+        working-directory: app
+    steps:
+      - uses: actions/checkout@v4
+      - uses: maxim-lobanov/setup-xcode@v1
+        with:
+          xcode-version: latest-stable
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - run: xcodebuild -version && flutter --version
+      - name: Use CocoaPods for the iPhone packages
+        run: flutter config --no-enable-swift-package-manager
+      - name: Make the iOS project
+        run: flutter create . --platforms=ios --org com.fitapp --project-name fitapp
+      - run: flutter pub get
+      - name: Apply the app's iPhone settings
+        shell: bash
+        run: bash ../scripts/patch-ios.sh .
+
+      - name: Start an iPhone Duo simulator
+        id: sim
+        shell: bash
+        run: |
+          set -euo pipefail
+          echo "Device types:"; xcrun simctl list devicetypes | grep -i -E "duo|fold" || true
+          echo "Runtimes:"; xcrun simctl list runtimes
+          type=$(xcrun simctl list devicetypes | grep -i "iPhone Duo" | head -1 | sed -E 's/.*\((com\.apple\.[^)]*)\).*/\1/')
+          [ -n "$type" ] || { echo "::error::No iPhone Duo simulator in this Xcode."; exit 1; }
+          udid=$(xcrun simctl create "Duo Screenshots" "$type")
+          xcrun simctl boot "$udid"
+          xcrun simctl bootstatus "$udid" -b
+          xcrun simctl ui "$udid" appearance light || true
+          # Apple's usual status bar: 9:41, full signal, full battery.
+          xcrun simctl status_bar "$udid" override --time "9:41" \
+            --dataNetwork wifi --wifiMode active --wifiBars 3 \
+            --cellularMode active --cellularBars 4 \
+            --batteryState charged --batteryLevel 100 || true
+          echo "Screens:"; xcrun simctl io "$udid" enumerate || true
+          echo "udid=$udid" >> "$GITHUB_OUTPUT"
+
+      - name: Install the folding tool (hinge)
+        shell: bash
+        run: |
+          set -euo pipefail
+          brew install artemnovichkov/tap/hinge
+          hinge -d "${{ steps.sim.outputs.udid }}" close
+          sleep 10
+          hinge -d "${{ steps.sim.outputs.udid }}" get || true
+
+      - name: Take the screenshots
+        shell: bash
+        env:
+          UDID: ${{ steps.sim.outputs.udid }}
+        run: |
+          set -uo pipefail
+          out="$RUNNER_TEMP/shots"
+          mkdir -p "$out/raw"
+          capture() {
+            local name="$1"
+            # The outer and inner screens are separate displays; take each.
+            for d in 1 2 3 4; do
+              xcrun simctl io "$UDID" screenshot --type=png --display="$d" "$out/raw/$name-display$d.png" >/dev/null 2>&1 || true
+            done
+            xcrun simctl io "$UDID" screenshot --type=png "$out/raw/$name-default.png" >/dev/null 2>&1 || true
+            echo "Captured $name: $(ls "$out/raw" | grep -c "^$name-")"
+          }
+          flutter test integration_test/store_screenshots_test.dart -d "$UDID" 2>&1 \
+            | tee "$out/test.log" \
+            | while IFS= read -r line; do
+                echo "$line"
+                case "$line" in
+                  *"SNAP "*)
+                    name=$(printf '%s' "${line##*SNAP }" | tr -cd 'a-z0-9-')
+                    capture "$name"
+                    ;;
+                  *"FOLD open"*)
+                    hinge -d "$UDID" open
+                    sleep 10
+                    hinge -d "$UDID" get || true
+                    ;;
+                esac
+              done
+          echo "status=${PIPESTATUS[0]}" | tee "$out/status.txt"
+
+      - name: Keep only the App Store sizes, without transparency
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m pip install --quiet --break-system-packages pillow || python3 -m pip install --quiet pillow
+          python3 ../scripts/duo-screenshots.py "$RUNNER_TEMP/shots"
+
+      - name: Save to the store-screenshots branch
+        if: always()
+        shell: bash
+        working-directory: ${{ runner.temp }}/shots
+        run: |
+          git init -q
+          git config user.name "build"
+          git config user.email "build@users.noreply.github.com"
+          git add -A
+          git commit -qm "iPhone Duo screenshots from run ${{ github.run_id }}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" HEAD:refs/heads/store-screenshots
